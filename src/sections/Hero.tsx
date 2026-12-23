@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { Code2, Palette, PenTool } from 'lucide-react';
 import { ButtonLink } from '../components/Button';
-import { LogoMark } from '../components/Logo';
+import { LogoImage } from '../components/Logo';
 import { AnimatedText } from '../components/AnimatedText';
 import { Blobs } from '../components/Effects';
 import { site } from '../data/site';
@@ -135,13 +135,9 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 1.45, ease }}
-            className="absolute right-4 bottom-10 z-10 flex items-center gap-3 rounded-2xl border border-white/15 bg-white p-3 pr-5 text-navy shadow-lift"
+            className="absolute right-4 bottom-10 z-10 flex items-center rounded-2xl border border-white/15 bg-white px-4 py-3 shadow-lift"
           >
-            <LogoMark className="size-11" />
-            <div>
-              <p className="font-bold tracking-tight">Teha Creation</p>
-              <p className="text-xs text-slate-500">{site.tagline}</p>
-            </div>
+            <LogoImage tone="light" className="h-10 sm:h-11" />
           </motion.div>
           <div aria-hidden="true" className="absolute -top-8 left-12 size-44 animate-spin-slow rounded-full border border-dashed border-white/25" />
         </div>

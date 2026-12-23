@@ -33,7 +33,16 @@ Until an ID is set, the form opens the visitor's email app addressed to the stud
 ## Images
 
 All images live in `public/images` (already resized and converted to WebP). To add a new project image,
-put it in `public/images/work/<project>/` and reference it in `src/data/projects.ts`.
+put it in `public/images/work/<folder>/` with a descriptive kebab-case name (e.g. `hotel-dore-logo.webp`)
+and reference it in `src/data/projects.ts`.
+
+- Keep images at most 1600 px wide and convert them to WebP. Never put raw PNG, PSD, PDF or PPTX
+  files in `public/`; they are published with the site. The raw originals are kept outside the
+  repo in `../teha-source-files/`.
+- Every gallery image needs a small `name.thumb.webp` next to it (640 px wide). Grids load the
+  thumbnail, and the lightbox opens the full image.
+- Group a project's images with `sections` (each with a title), and add videos with `videos`
+  (720 px MP4 files in `public/images/work/videos/`, each with a `-poster.webp`).
 
 ## Deploying
 

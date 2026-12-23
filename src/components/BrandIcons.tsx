@@ -1,12 +1,4 @@
 // Small brand icons not included in the Lucide set.
-export function BehanceIcon({ className = 'size-5' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M7.8 5.5c.9 0 1.6.1 2.3.3.6.1 1.1.4 1.6.7.4.3.7.7.9 1.2.2.5.3 1.1.3 1.7 0 .7-.2 1.3-.5 1.8-.3.5-.8.9-1.5 1.2.9.3 1.5.7 2 1.3.4.6.6 1.4.6 2.2 0 .7-.1 1.3-.4 1.8-.3.5-.6.9-1.1 1.3-.5.3-1 .6-1.6.7-.6.2-1.2.2-1.9.2H1V5.5h6.8Zm-.4 5.3c.6 0 1-.1 1.4-.4.4-.3.5-.7.5-1.3 0-.3-.1-.6-.2-.8l-.4-.5-.6-.2H4.1v3.2h3.3Zm.2 5.6c.3 0 .6 0 .9-.1l.7-.3c.2-.1.4-.3.5-.6.1-.2.2-.6.2-.9 0-.7-.2-1.2-.6-1.5-.4-.3-1-.5-1.6-.5H4.1v3.8h3.5Zm9.8-.1c.4.4 1 .6 1.8.6.5 0 1-.1 1.4-.4.4-.3.6-.6.7-.9h2.4c-.4 1.2-1 2-1.8 2.5-.8.5-1.7.8-2.9.8-.8 0-1.5-.1-2.1-.4-.6-.3-1.2-.6-1.6-1.1-.4-.5-.8-1-1-1.6-.2-.6-.4-1.3-.4-2.1 0-.7.1-1.4.4-2 .2-.6.6-1.2 1-1.6.4-.5 1-.8 1.6-1.1.6-.3 1.3-.4 2-.4.8 0 1.5.2 2.2.5.6.3 1.1.7 1.5 1.3.4.5.7 1.1.9 1.8.2.7.2 1.4.2 2.1h-7.2c0 .8.3 1.5.7 1.9Zm3.1-5.2c-.3-.4-.9-.5-1.5-.5-.4 0-.8.1-1 .2l-.7.5-.3.6c-.1.2-.1.4-.1.6h4.4c-.1-.6-.4-1.1-.8-1.4ZM15.2 6.3h5.6v1.4h-5.6V6.3Z" />
-    </svg>
-  );
-}
-
 export function WhatsAppIcon({ className = 'size-5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -23,12 +15,31 @@ export function FacebookIcon({ className = 'size-5' }: { className?: string }) {
   );
 }
 
+export function TikTokIcon({ className = 'size-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2Z" />
+    </svg>
+  );
+}
+
 export function InstagramIcon({ className = 'size-5' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className={className} aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4.2" />
       <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function GooglePlayIcon({ className = 'size-5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path fill="#00C3FF" d="M3.6 2 13.5 12l-9.9 10c-.4-.2-.6-.6-.6-1.1V3.1c0-.5.2-.9.6-1.1Z" />
+      <path fill="#00E676" d="M3.6 2c.3-.2.8-.2 1.3.1l12 6.8-3.4 3.1L3.6 2Z" />
+      <path fill="#FF3A44" d="m3.6 22 9.9-10 3.4 3.1-12 6.8c-.5.3-1 .3-1.3.1Z" />
+      <path fill="#FFD400" d="m16.9 8.9 3.5 2c1.2.7 1.2 1.5 0 2.2l-3.5 2-3.4-3.1 3.4-3.1Z" />
     </svg>
   );
 }

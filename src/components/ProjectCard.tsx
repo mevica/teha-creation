@@ -2,7 +2,8 @@ import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { categoryLabels, type Project } from '../data/projects';
+import { categoryLabels, thumb, type Project } from '../data/projects';
+import { ProjectActions } from './ProjectActions';
 
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   // 3D tilt that follows the cursor
@@ -39,7 +40,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem] border border-line bg-surface-2 shadow-soft transition-shadow duration-500 group-hover:shadow-lift"
         >
           <img
-            src={project.cover}
+            src={thumb(project.cover)}
             alt={`${project.title} — ${project.subtitle}`}
             loading="lazy"
             className="size-full object-cover object-left transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]"
@@ -71,6 +72,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </span>
         </div>
       </Link>
+      <ProjectActions project={project} size="sm" className="mt-4 px-1" />
     </motion.article>
   );
 }

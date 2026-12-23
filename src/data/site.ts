@@ -9,9 +9,10 @@ export const site = {
   phoneHref: 'tel:+254706449999',
   whatsappHref: 'https://wa.me/254706449999',
   location: 'Nairobi, Kenya',
-  behance: 'https://www.behance.net/mercyndanu',
-  facebook: { handle: '@tehacreations', href: 'https://www.facebook.com/tehacreations' },
+  facebook: { handle: '@tehacreatios', href: 'https://www.facebook.com/tehacreatios/' },
   instagram: { handle: '@tehacreatios', href: 'https://www.instagram.com/tehacreatios' },
+  // TikTok: add the profile link here when it is ready; until then the icon shows without a link.
+  tiktok: { href: '' },
   formspreeId: import.meta.env.VITE_FORMSPREE_ID as string | undefined,
 };
 

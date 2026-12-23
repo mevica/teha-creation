@@ -14,7 +14,7 @@ export function Footer() {
 
       <div className="container-x grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Logo showTagline />
+          <Logo imageClassName="h-12 sm:h-14" />
           <p className="mt-6 max-w-sm leading-relaxed text-muted">{site.description}</p>
           <SocialLinks className="mt-8" />
         </div>
@@ -47,11 +47,6 @@ export function Footer() {
             <li><a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all hover:text-ink"><Mail className="size-4 shrink-0 text-accent-2" />{site.email}</a></li>
             <li><a href={site.phoneHref} className="flex items-center gap-3 hover:text-ink"><Phone className="size-4 shrink-0 text-accent-2" />{site.phone}</a></li>
             <li className="flex items-center gap-3"><MapPin className="size-4 shrink-0 text-accent-2" />{site.location}</li>
-            <li className="pt-2 text-sm">
-              Facebook <a href={site.facebook.href} target="_blank" rel="noreferrer" className="text-ink hover:underline">{site.facebook.handle}</a>
-              <br />
-              Instagram <a href={site.instagram.href} target="_blank" rel="noreferrer" className="text-ink hover:underline">{site.instagram.handle}</a>
-            </li>
           </ul>
         </div>
       </div>

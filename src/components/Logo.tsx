@@ -1,38 +1,43 @@
-import { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { site } from '../data/site';
 
-/** The Teha Creation "TC" mark, redrawn as a crisp vector from the original logo. */
+const LOGO_ASPECT = 2756 / 578;
+
+/** The "TC" mark on its own, cut from the official Teha Creation logo. */
 export function LogoMark({ className = 'size-10' }: { className?: string }) {
-  const id = useId();
+  return <img src="/images/brand/logo-mark.webp" alt={`${site.name} logo`} width={256} height={256} className={`object-contain ${className}`} />;
+}
+
+/**
+ * The full Teha Creation logo. Two official versions are used:
+ * white "Teha" on dark surfaces, red "Teha Creation" on light ones.
+ * The right one is picked by the nearest `.dark` ancestor.
+ */
+export function LogoImage({ className = 'h-10', tone = 'auto' }: { className?: string; tone?: 'auto' | 'dark' | 'light' }) {
+  const img = (src: string, extra: string) => (
+    <img
+      src={src}
+      alt={`${site.name}, ${site.tagline}`}
+      width={Math.round(160 * LOGO_ASPECT)}
+      height={160}
+      className={`w-auto max-w-none object-contain ${className} ${extra}`}
+    />
+  );
+  if (tone === 'dark') return img('/images/brand/logo-on-dark.webp', '');
+  if (tone === 'light') return img('/images/brand/logo-on-light.webp', '');
   return (
-    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={`${site.name} logo`}>
-      <defs>
-        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3A5BE0" />
-          <stop offset="1" stopColor="#172C82" />
-        </linearGradient>
-        <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF5A60" />
-          <stop offset="1" stopColor="#B5161E" />
-        </linearGradient>
-      </defs>
-      <circle cx="50" cy="50" r="45" fill="white" stroke={`url(#${id}b)`} strokeWidth="5" />
-      <path d="M20 24H60L57.5 35H46V69Q47.5 76 57 79H33.5V35H20Z" fill={`url(#${id}b)`} />
-      <path d="M74.2 38.2A19 19 0 1 0 74.2 67.8" fill="none" stroke={`url(#${id}r)`} strokeWidth="11" />
-    </svg>
+    <>
+      {img('/images/brand/logo-on-light.webp', 'dark:hidden')}
+      {img('/images/brand/logo-on-dark.webp', 'hidden dark:block')}
+    </>
   );
 }
 
-export function Logo({ showTagline = false, className = '' }: { showTagline?: boolean; className?: string }) {
+export function Logo({ className = '', imageClassName = 'h-9 sm:h-10' }: { className?: string; imageClassName?: string }) {
   return (
-    <Link to="/" className={`group inline-flex items-center gap-3 ${className}`} aria-label={`${site.name} home`}>
-      <LogoMark className="size-10 shrink-0 transition-transform duration-500 group-hover:rotate-[360deg]" />
-      <span className="leading-none">
-        <span className="block text-xl font-bold tracking-[-0.03em] whitespace-nowrap">
-          Teha <span className="text-accent-2">Creation</span>
-        </span>
-        {showTagline && <span className="mt-1 block text-[11px] tracking-[0.18em] text-muted uppercase">{site.tagline}</span>}
+    <Link to="/" className={`group inline-flex shrink-0 items-center ${className}`} aria-label={`${site.name} home`}>
+      <span className="transition-transform duration-500 group-hover:scale-[1.03]">
+        <LogoImage className={imageClassName} />
       </span>
     </Link>
   );

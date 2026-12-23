@@ -8,6 +8,7 @@ import { Spotlight } from '../components/Effects';
 import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { ProjectCard } from '../components/ProjectCard';
+import { hasActions } from '../components/ProjectActions';
 import { ButtonLink } from '../components/Button';
 import { faqs, services, type Service } from '../data/services';
 import { projects } from '../data/projects';
@@ -15,7 +16,11 @@ import { Process } from '../sections/Process';
 import { CallToAction } from '../sections/CallToAction';
 
 function ServiceBlock({ service, flip }: { service: Service; flip: boolean }) {
-  const related = projects.filter((p) => p.category === service.category).slice(0, 3);
+  // Projects people can open (a live site or an app) come first.
+  const related = projects
+    .filter((p) => p.category === service.category)
+    .sort((a, b) => Number(hasActions(b)) - Number(hasActions(a)))
+    .slice(0, 3);
   return (
     <section id={service.id} className={`scroll-mt-24 py-20 sm:py-28 ${flip ? 'bg-surface-2/60' : ''}`}>
       <div className="container-x">

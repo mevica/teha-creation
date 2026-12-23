@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ExternalLink, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Reveal } from '../components/Reveal';
 import { Lightbox } from '../components/Lightbox';
-import { categoryLabels, getProject, projects } from '../data/projects';
+import { LivePreview } from '../components/LivePreview';
+import { ProjectActions } from '../components/ProjectActions';
+import { allImages, categoryLabels, getProject, projects } from '../data/projects';
+import { ProjectGallery, ProjectVideos } from '../components/ProjectGallery';
 import { CallToAction } from '../sections/CallToAction';
 import NotFound from './NotFound';
 
@@ -22,11 +25,16 @@ export default function ProjectDetail() {
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
   const prev = projects[(index - 1 + projects.length) % projects.length];
-  const isGraphic = project.category === 'graphic';
+  const images = allImages(project);
+  const videos = project.videos ?? [];
+  const live = project.liveUrl;
+  // Graphic projects go straight from the banner to the overview and gallery: no large cover image.
+  const showCover = project.category !== 'graphic';
+  const linkCount = (project.links?.length ?? 0) + (live ? 1 : 0) + (project.playStoreUrl ? 1 : 0);
 
   return (
     <>
-      <section className="dark relative isolate overflow-hidden bg-navy pt-28 pb-36 text-ink sm:pt-36 sm:pb-44 short:pt-24 lg:mx-3 lg:mt-3 lg:rounded-[2.25rem]">
+      <section className={`dark relative isolate overflow-hidden bg-navy pt-28 text-ink sm:pt-36 short:pt-24 ${showCover ? 'pb-36 sm:pb-44' : 'pb-16 sm:pb-20'} lg:mx-3 lg:mt-3 lg:rounded-[2.25rem]`}>
         <img src={project.cover} alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full scale-110 object-cover opacity-50 blur-2xl" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/70 via-navy/85 to-navy" />
         <div className="glow absolute inset-0 -z-10" />
@@ -42,6 +50,7 @@ export default function ProjectDetail() {
             </span>
             <h1 className="mt-4 text-h1 font-bold short:mt-3">{project.title}</h1>
             <p className="mt-4 max-w-2xl text-lead text-muted short:mt-3">{project.summary}</p>
+            <ProjectActions project={project} className="mt-7 short:mt-5" />
           </motion.div>
 
           <motion.dl
@@ -65,8 +74,18 @@ export default function ProjectDetail() {
             <div>
               <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Links</dt>
               <dd className="mt-2 space-y-1">
-                {project.links?.length ? (
-                  project.links.map((l) => (
+                {live && (
+                  <a href={live} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-accent-2 hover:underline">
+                    {new URL(live).host} <ExternalLink className="size-3.5" />
+                  </a>
+                )}
+                {project.playStoreUrl && (
+                  <a href={project.playStoreUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-accent-2 hover:underline">
+                    Google Play (Android) <ExternalLink className="size-3.5" />
+                  </a>
+                )}
+                {linkCount > 0 ? (
+                  project.links?.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-accent-2 hover:underline">
                       {l.label} <ExternalLink className="size-3.5" />
                     </a>
@@ -80,16 +99,22 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {showCover && (
       <section className="container-x relative z-10 -mt-28 sm:-mt-36">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.25, ease }}
-          className="overflow-hidden rounded-[2rem] border-4 border-surface bg-surface-2 shadow-lift"
+          className={live ? '' : 'overflow-hidden rounded-[2rem] border-4 border-surface bg-surface-2 shadow-lift'}
         >
-          <img src={project.cover} alt={`${project.title} cover`} className="max-h-[80vh] w-full object-cover" />
+          {live ? (
+            <LivePreview url={live} poster={project.cover} title={project.title} />
+          ) : (
+            <img src={project.cover} alt={`${project.title} cover`} className="max-h-[80vh] w-full object-cover" />
+          )}
         </motion.div>
       </section>
+      )}
 
       <section className="py-24 sm:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-12">
@@ -112,25 +137,12 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      <section className="pb-24">
-        <div className={`container-x grid gap-6 ${isGraphic ? 'sm:grid-cols-2' : 'max-w-5xl'}`}>
-          {project.gallery.map((src, i) => (
-            <Reveal key={src}>
-              <button
-                type="button"
-                onClick={() => setLightbox(i)}
-                className="group relative block w-full overflow-hidden rounded-3xl border border-line bg-surface-2 shadow-soft transition-shadow duration-500 hover:shadow-lift"
-                aria-label={`Open image ${i + 1} of ${project.gallery.length}`}
-              >
-                <img src={src} alt={`${project.title} — image ${i + 1}`} loading="lazy" className="w-full transition-transform duration-700 group-hover:scale-[1.02]" />
-                <span className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-navy/60 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-                  <Maximize2 className="size-4" />
-                </span>
-              </button>
-            </Reveal>
-          ))}
+      {!live && (images.length > 0 || videos.length > 0) && (
+        <div className="container-x space-y-16 pb-24 sm:space-y-20">
+          {videos.length > 0 && <ProjectVideos videos={videos} title={images.length ? 'Video' : 'Videos'} />}
+          {images.length > 0 && <ProjectGallery project={project} onOpen={setLightbox} />}
         </div>
-      </section>
+      )}
 
       <nav className="border-t border-line" aria-label="More projects">
         <div className="container-x grid sm:grid-cols-2">
@@ -152,7 +164,7 @@ export default function ProjectDetail() {
       </nav>
 
       <CallToAction />
-      <Lightbox images={project.gallery} index={lightbox} title={project.title} onChange={setLightbox} />
+      {!live && <Lightbox images={images} index={lightbox} title={project.title} onChange={setLightbox} />}
     </>
   );
 }

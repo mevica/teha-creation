@@ -10,7 +10,7 @@ export default function NotFound() {
       <img src="/images/brand/hero-network.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-10 size-full animate-ken-burns object-cover opacity-60" />
       <Blobs className="-z-10" />
       <div className="container-x relative text-center">
-        <LogoMark className="mx-auto size-20 animate-float" />
+        <LogoMark className="mx-auto size-20 animate-float drop-shadow-[0_10px_30px_rgba(230,57,70,0.35)]" />
         <p className="mt-8 text-[clamp(6rem,4rem+10vw,12rem)] leading-none font-extrabold tracking-[-0.06em]">
           4<span className="text-gradient">0</span>4
         </p>

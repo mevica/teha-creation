@@ -6,7 +6,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { PageBanner } from '../components/PageBanner';
 import { SocialLinks } from '../components/SocialLinks';
 import { Reveal } from '../components/Reveal';
-import { BehanceIcon, WhatsAppIcon } from '../components/BrandIcons';
+import { WhatsAppIcon } from '../components/BrandIcons';
 import { services } from '../data/services';
 import { site } from '../data/site';
 
@@ -31,7 +31,6 @@ const contactCards = [
   { icon: Phone, label: 'Call us', value: site.phone, href: site.phoneHref },
   { icon: WhatsAppIcon, label: 'WhatsApp', value: 'Chat with us instantly', href: site.whatsappHref },
   { icon: MapPin, label: 'Studio', value: site.location },
-  { icon: BehanceIcon, label: 'Behance', value: 'See more of our work', href: site.behance },
 ];
 
 export default function Contact() {
@@ -78,7 +77,7 @@ export default function Contact() {
   return (
     <>
       <PageBanner
-        image="/images/work/print/brochure.webp"
+        image="/images/work/brochures/institution-brochure-mockup.webp"
         imagePosition="center 45%"
         crumb="Contact"
         eyebrow="Contact"
@@ -117,10 +116,6 @@ export default function Contact() {
             </ul>
             <div className="card mt-4 p-6">
               <h2 className="text-sm font-semibold tracking-wider uppercase">Follow us</h2>
-              <p className="mt-2 text-sm text-muted">
-                Facebook <a href={site.facebook.href} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent-2">{site.facebook.handle}</a>
-                {' · '}Instagram <a href={site.instagram.href} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent-2">{site.instagram.handle}</a>
-              </p>
               <SocialLinks className="mt-5" />
             </div>
           </Reveal>
